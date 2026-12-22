@@ -2,7 +2,7 @@
 
 ## 0.1.0-beta - Experimental
 
-- Add an experimental Ulanzi Studio bridge using the Ulanzi SDK WebSocket protocol to connect Ulanzi events and display updates to PilotsDeck.
+- Add an experimental Ulanzi Studio bridge implementing its WebSocket protocol to connect Ulanzi events and display updates to PilotsDeck.
 - Keep PilotsDeck's existing simulator integrations, actions, and rendering engine unchanged.
 - Add the Ulanzi plugin manifest, JSON-based settings inspector, and Windows packaging script.
 

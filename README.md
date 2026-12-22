@@ -33,6 +33,8 @@ Other Examples can be found under [here](#51---examples).<br/>
 
 This unofficial beta adds a Windows-only Ulanzi Studio plugin while leaving PilotsDeck's simulator integrations, actions, and C# rendering engine unchanged. The bridge has not yet been verified on physical hardware. Its Property Inspector is currently a raw JSON settings editor; the original Stream Deck inspector UI has not been ported.
 
+The packaged bridge implements Ulanzi Studio's documented WebSocket protocol directly; it does not bundle the SDK libraries.
+
 The bridge connects to Ulanzi Studio at `ws://127.0.0.1:3906`, starts the existing `PilotsDeck.exe`, and translates between Ulanzi WebSocket messages and the Stream Deck protocol expected by PilotsDeck. Ulanzi action IDs are mapped to the existing PilotsDeck actions. The manifest targets the D200X: actions use `Keypad`, and encoder-capable actions also use `Encoder`. Runtime key IDs are passed through rather than inferred from fixed indices; the D200X's reserved page-turn buttons do not receive plugin actions.
 
 ### Build and install on Windows
@@ -2090,6 +2092,7 @@ NOTE: It is absolutely not designed to replace other "Middlewares" like FSUIPC o
 
 Per Default the Plugin will listen on Port 42042, but that is customizable in the Plugin Configuration if there would be a Conflict in your Setup.<br/>
 All Requests are done via the GET Method - this Way Clients can just simply call an URL instead of creating a POST Request with a Body (i.e. directly with the Browser).<br/>
+Requests from browser pages must use the same localhost origin as the API. Cross-site requests are rejected with HTTP 403. Native clients that omit browser-origin headers remain supported.<br/>
 The Result (if there is any) will be send as *plain/text* Content-Type.<br/><br/>
 
 ### 3.7.1 - REST Commands

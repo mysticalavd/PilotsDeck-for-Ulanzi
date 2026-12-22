@@ -60,6 +60,12 @@ namespace PilotsDeck.Plugin.API
 
         protected virtual async Task HandleGetRequestV1(HttpListenerContext context)
         {
+            if (!IsAllowedApiRequest(context.Request))
+            {
+                context.Response.StatusCode = (int)HttpStatusCode.Forbidden;
+                return;
+            }
+
             string url = context.Request.RawUrl.Replace("/v1/", "");
             Logger.Verbose($"Handling Request: {url}");
             if (url.StartsWith("get/"))
@@ -82,6 +88,31 @@ namespace PilotsDeck.Plugin.API
                 context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
             }
             Logger.Verbose($"Result: {context.Response.StatusCode}");
+        }
+
+        private static bool IsAllowedApiRequest(HttpListenerRequest request)
+        {
+            if (string.Equals(request.Headers["Sec-Fetch-Site"], "cross-site", StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            string origin = request.Headers["Origin"];
+            if (!string.IsNullOrWhiteSpace(origin))
+                return IsLoopbackApiOrigin(origin);
+
+            string referer = request.Headers["Referer"];
+            return string.IsNullOrWhiteSpace(referer) || IsLoopbackApiOrigin(referer);
+        }
+
+        private static bool IsLoopbackApiOrigin(string value)
+        {
+            if (!Uri.TryCreate(value, UriKind.Absolute, out var uri)
+                || !string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                || uri.Port != App.Configuration.ApiPortNumber
+                || !string.IsNullOrEmpty(uri.UserInfo))
+                return false;
+
+            return string.Equals(uri.Host, "localhost", StringComparison.OrdinalIgnoreCase)
+                || (IPAddress.TryParse(uri.Host, out var address) && IPAddress.IsLoopback(address));
         }
 
         protected virtual ManagedVariable HandleVariableRegisterRequest(HttpListenerContext context, string variableName)
