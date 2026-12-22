@@ -6,3 +6,4 @@ UlanziBridge/com.ulanzi.pilotsdeck.ulanziPlugin/runtime/
 Installer/Payload/UlanziPackage.zip
 PilotsDeck-Ulanzi-Installer-*.exe
 PilotsDeck-Ulanzi-Installer-*.exe.config
+.DS_Store
