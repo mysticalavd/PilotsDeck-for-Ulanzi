@@ -34,6 +34,9 @@ foreach ($image in $actionImages) {
 Push-Location $packageRoot
 try {
     npm ci --omit=dev
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to install the Ulanzi plugin's production dependencies."
+    }
 } finally {
     Pop-Location
 }
@@ -43,5 +46,8 @@ dotnet publish (Join-Path $repoRoot "Plugin/Plugin.csproj") `
     --runtime win-x64 `
     --self-contained false `
     --output $runtime
+if ($LASTEXITCODE -ne 0) {
+    throw "PilotsDeck publish failed. Resolve the build errors before installing the Ulanzi plugin."
+}
 
 Write-Host "Ulanzi plugin package prepared at: $packageRoot"
