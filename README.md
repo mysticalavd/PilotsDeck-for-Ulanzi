@@ -39,13 +39,13 @@ The bridge connects to Ulanzi Studio at `ws://127.0.0.1:3906`, starts the existi
 
 ### Build and install on Windows
 
-Requirements: Windows, Node.js 20+ and npm, the .NET 10 SDK, and the .NET 10 Windows Desktop Runtime. Ulanzi Studio must also be installed. From the repository root, run:
+Requirements: Windows, Node.js 20+ and npm, and Ulanzi Studio. For a build from source, the .NET 10 SDK and the CFIT NuGet package feed used by the original PilotsDeck build are also required. To test without that feed, first run the included `PilotsDeck-Installer-latest.exe`, then build using its installed PilotsDeck files:
 
 ```powershell
-.\UlanziBridge\build-windows.ps1
+.\UlanziBridge\build-windows.ps1 -UseInstalledPilotsDeck
 ```
 
-The script stages the `com.ulanzi.pilotsdeck.ulanziPlugin` folder under `UlanziBridge`, installs its production Node dependencies, and publishes `PilotsDeck.exe` and its runtime files into the package. Import or install that generated folder through Ulanzi Studio.
+The script stages the `com.ulanzi.pilotsdeck.ulanziPlugin` folder under `UlanziBridge`, installs its production Node dependencies, and copies the installed PilotsDeck executable and runtime files into the package. To build PilotsDeck from source instead, run `.\UlanziBridge\build-windows.ps1` after configuring the required CFIT package feed. Import or install the generated plugin folder through Ulanzi Studio.
 
 To run the bridge tests during development:
 

@@ -1,3 +1,7 @@
+param(
+    [switch]$UseInstalledPilotsDeck
+)
+
 $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -41,13 +45,23 @@ try {
     Pop-Location
 }
 
-dotnet publish (Join-Path $repoRoot "Plugin/Plugin.csproj") `
-    --configuration Release `
-    --runtime win-x64 `
-    --self-contained false `
-    --output $runtime
-if ($LASTEXITCODE -ne 0) {
-    throw "PilotsDeck publish failed. Resolve the build errors before installing the Ulanzi plugin."
+if ($UseInstalledPilotsDeck) {
+    $installedPlugin = Join-Path $env:APPDATA "Elgato/StreamDeck/Plugins/com.extension.pilotsdeck.sdPlugin"
+    $installedExecutable = Join-Path $installedPlugin "PilotsDeck.exe"
+    if (-not (Test-Path $installedExecutable)) {
+        throw "PilotsDeck.exe was not found in the installed Stream Deck plugin folder: $installedPlugin. Install PilotsDeck-Installer-latest.exe first."
+    }
+
+    Copy-Item (Join-Path $installedPlugin "*") $runtime -Recurse -Force
+} else {
+    dotnet publish (Join-Path $repoRoot "Plugin/Plugin.csproj") `
+        --configuration Release `
+        --runtime win-x64 `
+        --self-contained false `
+        --output $runtime
+    if ($LASTEXITCODE -ne 0) {
+        throw "PilotsDeck publish failed. Resolve the build errors before installing the Ulanzi plugin."
+    }
 }
 
 Write-Host "Ulanzi plugin package prepared at: $packageRoot"
