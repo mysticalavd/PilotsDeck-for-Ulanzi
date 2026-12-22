@@ -1,81 +1,44 @@
-> **Unofficial Beta fork:** This repository is an unofficial fork of [Fragtality/PilotsDeck](https://github.com/Fragtality/PilotsDeck), adding an experimental Windows-only Ulanzi Studio bridge. It targets the Ulanzi D200X, but has not yet been verified on physical hardware. Original PilotsDeck credit remains with Fragtality, and the MIT License is retained; see [LICENSE](LICENSE). For bridge build and install instructions, see [Ulanzi Studio Bridge (Experimental)](#ulanzi-studio-bridge-experimental).
+# PilotsDeck for Ulanzi Studio
 
-# PilotsDeck
-Directly check & control your FlightSim from the StreamDeck!
-<br/><br/>
+An unofficial, experimental Windows fork that brings PilotsDeck's flight-simulation controls to Ulanzi Studio through a separate bridge. The current target is the Ulanzi D200X.
 
-# 1 - Introduction
-PilotsDeck is a Plugin for Elegato's StreamDeck with the Ability to **trigger Cockpit-Controls** in different Ways and especially reading & **displaying a Control's State** on the StreamDeck as Text, Image, Bar/Arc or a Combination thereof. It is lean & mean, flexible, completely Open-Source and Free-to-Use.<br/><br/>
+> **For Elgato Stream Deck:** use the upstream [PilotsDeck project](https://github.com/Fragtality/PilotsDeck). This fork's new work is focused on Ulanzi Studio.
 
-StreamDeck-wise it behaves like any other StreamDeck Plugin: it **runs alongside other Plugins** and you can Drag, Drop, Copy, Paste the Actions like any other Action in the StreamDeck Software between your Folders, Pages or even different StreamDecks. The Action Configuration is done through the standard "Property Inspector" of the StreamDeck UI (for the "classic" Actions) or its own "Action Designer" UI (for the new Composite Action). But regardless of the UI: the Configuration is stored in the StreamDeck Profile - You can create, export and share Profiles with the Plugin's Actions. On Top of the StreamDeck builtin Copy & Paste, it has also its own Mechanic allowing to **share single Actions** via Text with someone else.<br/><br/>
-Installation is done through its own **Installer** which will check all Requirements and installs them for you if necessary. With the included **Profile Manager App** you can easily install **Profile Packages** (containing the Profiles, Images and Scripts) and can map your existing StreamDeck Profiles for specific Airplanes or Simulators so that the Plugin **automatically switches** the Profile(s) on the StreamDeck(s). You can write Scripts to directly read Values from a Function, or trigger a Function as Command - all in its own **internal Lua Engine** (Credits to: Neolithos for NeoLua!).<br/>
-The Plugin supports different StreamDeck Models: **Mini**, **Standard**/15-Key, **XL**, **Mobile** and **Plus**. Other Models might work, but an indented Support for Non-Display Models is not planned. The Plugin runs only on **Windows**. There are no Plans for Linux or macOS Support (the first is not supported by StreamDeck at all, both do not run or support all Sims and some essential .NET Libraries are only available on Windows).<br/><br/>
+## About this fork
 
-Simulator-wise it supports all major Platforms on Windows - **MS Flight Simulator**, **X-Plane** and **Prepar3D**. Depending on the Sim, it either uses **SimConnect**, **FSUIPC** or **UDP** Connection (remote capable). Either way it will connect automatically as soon as a Simulator is running. All Variables and Commands these Connections allow are usable with the Plugin. You can directly switch from one Sim to another without reconfiguring anything.<br/>
-For Prepar3D (and theoretically FSX) FSUIPC is a Requirement, for MSFS it is Optional and for X-Plane not used at all. Either Way: you do **not need a registered** (bought) Copy of FSUIPC to make the Plugin in Work! (Though some old Profiles may require a registered Copy).<br/><br/>
-It is designed for **advanced Sim-Users** which "know how to do Stuff": it does not give you any Lists to select Stuff from. If you know how to read Control-States for your Plane (e.g. which Variables to use) and how to trigger these Controls (e.g. which Command to use), you can quickly define Actions for that on the StreamDeck. Since it does not limit your Selection by a predefined List, you can do everything the Connection/Simulator currently allows 😉<br/>
-If you don't: be eager to read & learn! 😅 I'll try to give some Background in the Readme, but you have to take it from there!<br/><br/>
+The bridge connects to Ulanzi Studio at `ws://127.0.0.1:3906` and translates its WebSocket messages for the existing PilotsDeck runtime. The simulator integrations, action logic, and C# image-rendering engine are inherited from PilotsDeck rather than rewritten for this port.
 
-**Note**: PilotsDeck is 100% free and Open-Source. The Software and the Developer do **not have any Affiliation to Flight Panels**. You basically spend Money instead of Time to let a Power-User create the Profile(s) for you. That is totally fine - *IF* you knew you had the Option. Choose the Approach that suits you best! 😃<br/><br/>
+The Ulanzi plugin includes guided settings forms for common actions and an advanced JSON editor for additional options. It targets the D200X and is experimental; it has not yet been verified on physical hardware.
 
-**StreamDeck Clones**
-The original PilotsDeck plugin supports Elgato's Stream Deck. This fork also includes the separate, experimental Ulanzi Studio bridge documented below.<br/>
-For MiraBox/HotSpot Devices you can use JKWTCN's [PilotsDock-Fork](https://github.com/JKWTCN/PilotsDock/releases) 👍 <br/><br/>
+## Installation
 
-User-Contributed and my Profiles for specific Planes are shared/linked under [Integrations](Integrations/). Since there aren't that many: If your Plane is not among these, they can at least serve as Example on what you could do:<br/>
-<img src="img/Example01XL.jpg" width="420"><br/>
-<img src="img/ExampleLayout02.jpg" width="420"><br/>
-<img src="img/ExampleFNX04.jpg" width="420"><br/>
-Other Examples can be found under [here](#51---examples).<br/>
-<br/><br/><br/>
+There are two Windows installation routes:
 
-## Ulanzi Studio Bridge (Experimental)
+1. **Integrated installer** — `PilotsDeck-Ulanzi-Installer-latest.exe` installs the Ulanzi plugin through a Ulanzi-only mode of the PilotsDeck installer. It checks/installs the required Windows Desktop Runtime and does not install Stream Deck or the simulator add-ons.
+2. **Standalone ZIP** — the generated `PilotsDeck-Ulanzi-<version>.zip` includes a `.cmd` installer. Use this alternative if the integrated installer cannot be built; the target PC must already have the required Windows Desktop Runtime.
 
-This unofficial beta adds a Windows-only Ulanzi Studio plugin while leaving PilotsDeck's simulator integrations, actions, and C# rendering engine unchanged. The bridge has not yet been verified on physical hardware. The Ulanzi Property Inspector now provides forms for common actions, with an advanced JSON editor for additional settings. The original Stream Deck inspector UI and Composite Designer have not been ported.
+Neither route requires Elgato Stream Deck on the PC where you install the Ulanzi plugin. See the [installation and build guide](UlanziBridge/INSTALL.md) for prerequisites, steps, and removal instructions.
 
-The packaged bridge implements Ulanzi Studio's documented WebSocket protocol directly; it does not bundle the SDK libraries.
+## Current limitations
 
-The bridge connects to Ulanzi Studio at `ws://127.0.0.1:3906`, starts the existing `PilotsDeck.exe`, and translates between Ulanzi WebSocket messages and the Stream Deck protocol expected by PilotsDeck. Ulanzi action IDs are mapped to the existing PilotsDeck actions. The manifest targets the D200X: actions use `Keypad`, and encoder-capable actions also use `Encoder`. Runtime key IDs are passed through rather than inferred from fixed indices; the D200X's reserved page-turn buttons do not receive plugin actions.
-
-For step-by-step installation and integrated installer build instructions, see [UlanziBridge/INSTALL.md](UlanziBridge/INSTALL.md).
-
-### Build and install on Windows
-
-Requirements for creating the package: Windows, Node.js 20+ and npm, and Ulanzi Studio. A source build also needs the .NET 10 SDK and the CFIT NuGet package feed used by the original PilotsDeck build. To prepare a test package without that feed, run the included `PilotsDeck-Installer-latest.exe` on the build PC first, then use its installed PilotsDeck files:
-
-```powershell
-.\UlanziBridge\build-windows.ps1 -UseInstalledPilotsDeck
-```
-
-The script stages the `com.ulanzi.pilotsdeck.ulanziPlugin` folder under `UlanziBridge`, installs its production Node dependencies, copies the PilotsDeck executable and runtime files into the package, and creates `PilotsDeck-Ulanzi-0.1.0-beta.zip`. The installed PilotsDeck files are needed only on the PC creating this test package, not on the PC installing it.
-
-To install, extract the generated ZIP and run `Install-PilotsDeck-Ulanzi.cmd`. It copies the complete plugin to `%APPDATA%\Ulanzi\UlanziDeck\Plugins`; **the target PC does not need Stream Deck software or the PilotsDeck Stream Deck installer**. The target PC does need the Microsoft Windows Desktop Runtime version specified in `runtime/PilotsDeck.runtimeconfig.json`; the installer reports the Microsoft download page if it is missing. Restart Ulanzi Studio after installation.
-
-To build PilotsDeck from source instead, run `.\UlanziBridge\build-windows.ps1` after configuring the required CFIT package feed. The same ZIP installer is produced.
-
-#### Integrated PilotsDeck installer
-
-The bridge build script also prepares `Installer\Payload\UlanziPackage.zip`. After that file exists, build the `Installer` project with the required CFIT package feed. Its post-build step exports `PilotsDeck-Ulanzi-Installer-latest.exe` alongside the regular Stream Deck installer. The Ulanzi-named executable runs the existing installer UI in Ulanzi-only mode: it skips Stream Deck checks and lifecycle tasks, installs to Ulanzi's plugin directory, and preserves existing PilotsDeck configuration, profiles, and scripts during updates. This mode does not install FSUIPC, MobiFlight, or vJoy. This fork build is unsigned; use it only if you trust the source and build output. The original Stream Deck installer behavior remains unchanged.
-
-The existing installer project depends on the private CFIT NuGet feed. If that feed is unavailable, the integrated executable cannot be rebuilt from this repository; use the ZIP installer above for local testing.
-
-To run the bridge tests during development:
-
-```powershell
-cd .\UlanziBridge\com.ulanzi.pilotsdeck.ulanziPlugin
-npm ci
-npm test
-```
-
-The bridge can use a different PilotsDeck executable via `PILOTSDECK_EXE`, or a different Ulanzi Studio WebSocket address and port via `ULANZI_WS_ADDRESS` and `ULANZI_WS_PORT`.
-
-### Current limitations
-
-- The original Stream Deck HTML inspectors and Composite Designer have not been ported; the Ulanzi forms cover common settings, with less-used options available in Advanced settings (JSON).
+- The original Stream Deck HTML inspectors and Composite Designer have not been ported. The Ulanzi forms cover common settings; less-used options remain available in Advanced settings (JSON).
 - Ulanzi `$UA1` is used for encoder layouts; PilotsDeck's Elgato-specific dynamic feedback-layout JSON is not translated.
-- Stream Deck profile switching has no equivalent command in the documented Ulanzi wire API and is reported as unsupported.
-- Stream Deck profile packages and automatic profile mapping still depend on Elgato profile handling and are not ported.
+- Stream Deck profile switching and profile-package workflows are not ported to the Ulanzi bridge.
 - Images are sent as base64 `state` messages for active plugin contexts; Ulanzi Studio handles device-specific image sizing.
+
+## AI-assisted development
+
+AI tools were used as development aids for this fork's Ulanzi bridge, property-inspector interface, installer integration, and supporting documentation. AI is not a runtime dependency, and the plugin does not require an AI service to operate. AI-assisted changes may contain errors; review the source and test builds before use.
+
+If you prefer not to use software developed with AI assistance, use the upstream [PilotsDeck project](https://github.com/Fragtality/PilotsDeck) for Elgato Stream Deck. The upstream project and its authors are independent of this fork.
+
+## Credits and license
+
+This project adapts [Fragtality's PilotsDeck](https://github.com/Fragtality/PilotsDeck), which is distributed under the MIT License; see [LICENSE](LICENSE). This is an unofficial community fork and is not endorsed by the upstream project.
+
+## PilotsDeck reference documentation
+
+The detailed reference below is retained from the PilotsDeck documentation. It primarily describes the original Elgato Stream Deck interface; some simulator and action details remain useful, but UI and installation instructions may not apply to Ulanzi. For Elgato-specific use, refer to the upstream project linked above.
 
 ## 1.1 - Supported Simulator Versions
 
