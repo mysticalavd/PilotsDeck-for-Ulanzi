@@ -11,8 +11,10 @@ namespace Installer
 
         public override void CreateConfigItems()
         {
-            ConfigItemHelper.CreateCheckboxDesktopLink(Config, ConfigBase.OptionDesktopLink, Items, $"Create Link for {Config.ProfileManagerName} on Desktop");
+            if (Config.InstallForUlanzi)
+                return;
 
+            ConfigItemHelper.CreateCheckboxDesktopLink(Config, ConfigBase.OptionDesktopLink, Items, $"Create Link for {Config.ProfileManagerName} on Desktop");
             Items.Add(new ConfigItemCheckbox("FSUIPC7 Connector", "Use FSUIPC7 as Secondary Connector for MSFS 2020/2024 (recommended)", Config.OptionFsuipc7UseSecondary, Config));
 
             Items.Add(new ConfigItemCheckbox("vJoy Driver", "Install/Update vJoy Driver (recommended)", Config.OptionVjoyInstallUpdate, Config));

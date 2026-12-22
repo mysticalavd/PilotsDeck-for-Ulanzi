@@ -9,30 +9,38 @@ namespace Installer
 {
     public class PageWelcomePilotsDeck : PageWelcome
     {
-        public PageWelcomePilotsDeck() : base()
+        protected bool InstallForUlanzi { get; }
+
+        public PageWelcomePilotsDeck(bool installForUlanzi = false) : base()
         {
-            
+            InstallForUlanzi = installForUlanzi;
         }
 
         protected override void SetHeaderHints()
         {
             int maxWidth = 448;
             Thickness margin = new Thickness(8, 16, 8, 0);
-            string text = "This Tool will install the Plugin to your StreamDeck Software.\r\nThe Software will be stopped/started during the Installation-Process.\r\nAdded/Changed Profiles, Images and Scripts will stay intact.";
+            string text = InstallForUlanzi
+                ? "This Tool will install the PilotsDeck Ulanzi plugin for the D200X.\r\nStream Deck software is not required or installed."
+                : "This Tool will install the Plugin to your StreamDeck Software.\r\nThe Software will be stopped/started during the Installation-Process.\r\nAdded/Changed Profiles, Images and Scripts will stay intact.";
             var header = CreateTextBlock(text, 14, FontWeights.DemiBold, HorizontalAlignment.Center);
             header.Width = maxWidth;
             header.TextWrapping = TextWrapping.WrapWithOverflow;
             header.Margin = margin;
             AddHeader(header);
 
-            text = "DO NOT run the Installer, Plugin or StreamDeck Software as Admin!\r\nRunning the Simulator or FSUIPC as Admin can eventually cause Connections-Issues!";
+            text = InstallForUlanzi
+                ? "Close Ulanzi Studio before installing. Do not run PilotsDeck or your Simulator as Admin."
+                : "DO NOT run the Installer, Plugin or StreamDeck Software as Admin!\r\nRunning the Simulator or FSUIPC as Admin can eventually cause Connections-Issues!";
             header = CreateTextBlock(text, 14, FontWeights.Regular, HorizontalAlignment.Center);
             header.Width = maxWidth;
             header.TextWrapping = TextWrapping.WrapWithOverflow;
             header.Margin = margin;
             AddHeader(header);
 
-            text = "PilotsDeck is 100% free and Open-Source. The Software and the Developer do not have any Affiliation to Flight Panels.\r\nIt is the actual Plugin allowing the StreamDeck to interface with the Simulator and allowing the Creation of StreamDeck Profiles for Airplanes.";
+            text = InstallForUlanzi
+                ? "PilotsDeck is 100% free and Open-Source. This unofficial beta installs the existing PilotsDeck simulator engine behind a Ulanzi Studio bridge for the D200X."
+                : "PilotsDeck is 100% free and Open-Source. The Software and the Developer do not have any Affiliation to Flight Panels.\r\nIt is the actual Plugin allowing the StreamDeck to interface with the Simulator and allowing the Creation of StreamDeck Profiles for Airplanes.";
             header = CreateTextBlock(text, 12, FontWeights.Regular, HorizontalAlignment.Center);
             header.TextWrapping = TextWrapping.WrapWithOverflow;
             header.Width = maxWidth;

@@ -31,21 +31,33 @@ Other Examples can be found under [here](#51---examples).<br/>
 
 ## Ulanzi Studio Bridge (Experimental)
 
-This unofficial beta adds a Windows-only Ulanzi Studio plugin while leaving PilotsDeck's simulator integrations, actions, and C# rendering engine unchanged. The bridge has not yet been verified on physical hardware. Its Property Inspector is currently a raw JSON settings editor; the original Stream Deck inspector UI has not been ported.
+This unofficial beta adds a Windows-only Ulanzi Studio plugin while leaving PilotsDeck's simulator integrations, actions, and C# rendering engine unchanged. The bridge has not yet been verified on physical hardware. The Ulanzi Property Inspector now provides forms for common actions, with an advanced JSON editor for additional settings. The original Stream Deck inspector UI and Composite Designer have not been ported.
 
 The packaged bridge implements Ulanzi Studio's documented WebSocket protocol directly; it does not bundle the SDK libraries.
 
 The bridge connects to Ulanzi Studio at `ws://127.0.0.1:3906`, starts the existing `PilotsDeck.exe`, and translates between Ulanzi WebSocket messages and the Stream Deck protocol expected by PilotsDeck. Ulanzi action IDs are mapped to the existing PilotsDeck actions. The manifest targets the D200X: actions use `Keypad`, and encoder-capable actions also use `Encoder`. Runtime key IDs are passed through rather than inferred from fixed indices; the D200X's reserved page-turn buttons do not receive plugin actions.
 
+For step-by-step installation and integrated installer build instructions, see [UlanziBridge/INSTALL.md](UlanziBridge/INSTALL.md).
+
 ### Build and install on Windows
 
-Requirements: Windows, Node.js 20+ and npm, and Ulanzi Studio. For a build from source, the .NET 10 SDK and the CFIT NuGet package feed used by the original PilotsDeck build are also required. To test without that feed, first run the included `PilotsDeck-Installer-latest.exe`, then build using its installed PilotsDeck files:
+Requirements for creating the package: Windows, Node.js 20+ and npm, and Ulanzi Studio. A source build also needs the .NET 10 SDK and the CFIT NuGet package feed used by the original PilotsDeck build. To prepare a test package without that feed, run the included `PilotsDeck-Installer-latest.exe` on the build PC first, then use its installed PilotsDeck files:
 
 ```powershell
 .\UlanziBridge\build-windows.ps1 -UseInstalledPilotsDeck
 ```
 
-The script stages the `com.ulanzi.pilotsdeck.ulanziPlugin` folder under `UlanziBridge`, installs its production Node dependencies, and copies the installed PilotsDeck executable and runtime files into the package. To build PilotsDeck from source instead, run `.\UlanziBridge\build-windows.ps1` after configuring the required CFIT package feed. Import or install the generated plugin folder through Ulanzi Studio.
+The script stages the `com.ulanzi.pilotsdeck.ulanziPlugin` folder under `UlanziBridge`, installs its production Node dependencies, copies the PilotsDeck executable and runtime files into the package, and creates `PilotsDeck-Ulanzi-0.1.0-beta.zip`. The installed PilotsDeck files are needed only on the PC creating this test package, not on the PC installing it.
+
+To install, extract the generated ZIP and run `Install-PilotsDeck-Ulanzi.cmd`. It copies the complete plugin to `%APPDATA%\Ulanzi\UlanziDeck\Plugins`; **the target PC does not need Stream Deck software or the PilotsDeck Stream Deck installer**. The target PC does need the Microsoft Windows Desktop Runtime version specified in `runtime/PilotsDeck.runtimeconfig.json`; the installer reports the Microsoft download page if it is missing. Restart Ulanzi Studio after installation.
+
+To build PilotsDeck from source instead, run `.\UlanziBridge\build-windows.ps1` after configuring the required CFIT package feed. The same ZIP installer is produced.
+
+#### Integrated PilotsDeck installer
+
+The bridge build script also prepares `Installer\Payload\UlanziPackage.zip`. After that file exists, build the `Installer` project with the required CFIT package feed. Its post-build step exports `PilotsDeck-Ulanzi-Installer-latest.exe` alongside the regular Stream Deck installer. The Ulanzi-named executable runs the existing installer UI in Ulanzi-only mode: it skips Stream Deck checks and lifecycle tasks, installs to Ulanzi's plugin directory, and preserves existing PilotsDeck configuration, profiles, and scripts during updates. This mode does not install FSUIPC, MobiFlight, or vJoy. This fork build is unsigned; use it only if you trust the source and build output. The original Stream Deck installer behavior remains unchanged.
+
+The existing installer project depends on the private CFIT NuGet feed. If that feed is unavailable, the integrated executable cannot be rebuilt from this repository; use the ZIP installer above for local testing.
 
 To run the bridge tests during development:
 
@@ -59,7 +71,7 @@ The bridge can use a different PilotsDeck executable via `PILOTSDECK_EXE`, or a 
 
 ### Current limitations
 
-- The original Stream Deck HTML inspectors and their editor UX have not been ported.
+- The original Stream Deck HTML inspectors and Composite Designer have not been ported; the Ulanzi forms cover common settings, with less-used options available in Advanced settings (JSON).
 - Ulanzi `$UA1` is used for encoder layouts; PilotsDeck's Elgato-specific dynamic feedback-layout JSON is not translated.
 - Stream Deck profile switching has no equivalent command in the documented Ulanzi wire API and is reported as unsupported.
 - Stream Deck profile packages and automatic profile mapping still depend on Elgato profile handling and are not ported.

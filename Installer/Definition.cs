@@ -1,6 +1,9 @@
 ﻿using CFIT.AppLogger;
 using CFIT.AppTools;
 using CFIT.Installer.Product;
+using System;
+using System.IO;
+using System.Reflection;
 namespace Installer
 {
     public class Definition : ProductDefinition
@@ -15,7 +18,10 @@ namespace Installer
 
         protected override void CreateConfig()
         {
-            BaseConfig = new Config();
+            Config config = new Config();
+            string executableName = Path.GetFileNameWithoutExtension(Assembly.GetExecutingAssembly().Location);
+            config.InstallForUlanzi = executableName.StartsWith("PilotsDeck-Ulanzi-Installer", StringComparison.OrdinalIgnoreCase);
+            BaseConfig = config;
         }
 
         protected override void CreateWorker()
@@ -26,6 +32,9 @@ namespace Installer
         protected override void ParseArguments(string[] args)
         {
             base.ParseArguments(args);
+            Config.InstallForUlanzi |= Sys.HasArgument(args, "--ulanzi");
+            if (Config.InstallForUlanzi)
+                Logger.Information("Installer was started in Ulanzi-only mode.");
             if (Sys.HasArgument(args, "--ignoremsfs20"))
             {
                 Config.IgnoreMsfs2020 = true;
@@ -50,7 +59,7 @@ namespace Installer
 
         protected override void CreatePageWelcome()
         {
-            PageBehaviors.Add(InstallerPages.WELCOME, new PageWelcomePilotsDeck());
+            PageBehaviors.Add(InstallerPages.WELCOME, new PageWelcomePilotsDeck(Config.InstallForUlanzi));
         }
 
         protected override void CreatePageConfig()

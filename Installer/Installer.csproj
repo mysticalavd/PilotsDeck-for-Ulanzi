@@ -187,6 +187,7 @@
     <Compile Include="Worker\WorkerMobi.cs" />
     <Compile Include="Worker\WorkerStreamDeckSoftware.cs" />
     <Compile Include="Worker\WorkerVjoyInstall.cs" />
+    <Compile Include="Worker\WorkerUlanziInstall.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
@@ -197,6 +198,7 @@
     <None Include="PackageApp.ps1" />
     <None Include="packages.config" />
     <EmbeddedResource Include="Payload\AppPackage.zip" />
+    <EmbeddedResource Include="Payload\UlanziPackage.zip" Condition="Exists('Payload\UlanziPackage.zip')" />
     <EmbeddedResource Include="Payload\version.json" />
     <EmbeddedResource Include="Payload\PluginConfig.json" />
     <None Include="Properties\Settings.settings">

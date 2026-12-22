@@ -11,6 +11,7 @@ namespace Installer
     public class Config : ConfigBase
     {
         //InstallerOptions
+        public bool InstallForUlanzi { get; set; } = false;
         public virtual bool IgnoreMsfs2020 { get; set; } = false;
         public virtual bool IgnoreMsfs2024 { get; set; } = false;
         public virtual string ProfileManagerName { get { return "Profile Manager"; } }
@@ -29,8 +30,9 @@ namespace Installer
         public virtual string ProductColorFile { get { return $"ColorStore.json"; } }
         public override string ProductConfigPath { get { return Path.Combine(ProductPath, ProductConfigFile); } }
         public override string ProductExePath { get { return Path.Combine(ProductPath, ProductExe); } }
-        public override string ProductPath => DeckPluginProductPath;
+        public override string ProductPath => InstallForUlanzi ? Path.Combine(UlanziPluginProductPath, "runtime") : DeckPluginProductPath;
         public static string DeckPluginProductPath => Path.Combine(FuncStreamDeck.DeckPluginPath, "com.extension.pilotsdeck.sdPlugin");
+        public static string UlanziPluginProductPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Ulanzi", "UlanziDeck", "Plugins", "com.ulanzi.pilotsdeck.ulanziPlugin");
         public static bool IsInstalledStreamDeck => Directory.Exists(DeckPluginProductPath);
         public virtual string ProductPathProfiles { get { return Path.Combine(ProductPath, "Profiles"); } }
         public virtual string ProductPathScripts { get { return Path.Combine(ProductPath, "Scripts"); } }

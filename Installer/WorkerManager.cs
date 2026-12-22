@@ -17,6 +17,12 @@ namespace Installer
 
         protected void CreateInstallUpdateTasks(SetupMode key)
         {
+            if (Config.InstallForUlanzi)
+            {
+                WorkerQueues[key].Enqueue(new WorkerDotNet<Config>(Config));
+                WorkerQueues[key].Enqueue(new WorkerUlanziInstall(Config));
+                return;
+            }
 
             WorkerQueues[key].Enqueue(new WorkerDotNet<Config>(Config));
             WorkerQueues[key].Enqueue(new WorkerStreamDeckSoftware(Config));
@@ -54,6 +60,12 @@ namespace Installer
 
         protected override void CreateRemovalTasks()
         {
+            if (Config.InstallForUlanzi)
+            {
+                WorkerQueues[SetupMode.REMOVE].Enqueue(new WorkerUlanziInstall(Config, true));
+                return;
+            }
+
             WorkerQueues[SetupMode.REMOVE].Enqueue(new WorkerStreamDeckStartStop<Config>(Config, DeckProcessOperation.STOP) { StartStopDelay = 1 });
             WorkerQueues[SetupMode.REMOVE].Enqueue(new WorkerAppRemove<Config>(Config) { InstallerRemoveDir = Config.DeckPluginProductPath });
 

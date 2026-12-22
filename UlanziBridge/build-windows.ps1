@@ -6,6 +6,8 @@ $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $packageRoot = Join-Path $PSScriptRoot "com.ulanzi.pilotsdeck.ulanziPlugin"
+$installerScript = Join-Path $PSScriptRoot "Install-PilotsDeck-Ulanzi.ps1"
+$installerLauncher = Join-Path $PSScriptRoot "Install-PilotsDeck-Ulanzi.cmd"
 $resources = Join-Path $packageRoot "resources"
 $runtime = Join-Path $packageRoot "runtime"
 $sourceImages = Join-Path $repoRoot "Plugin/Plugin/Images"
@@ -37,7 +39,7 @@ foreach ($image in $actionImages) {
 
 Push-Location $packageRoot
 try {
-    npm ci --omit=dev
+    npm.cmd ci --omit=dev
     if ($LASTEXITCODE -ne 0) {
         throw "Failed to install the Ulanzi plugin's production dependencies."
     }
@@ -64,4 +66,18 @@ if ($UseInstalledPilotsDeck) {
     }
 }
 
+$manifest = Get-Content (Join-Path $packageRoot "manifest.json") -Raw | ConvertFrom-Json
+$archivePath = Join-Path $PSScriptRoot "PilotsDeck-Ulanzi-$($manifest.Version).zip"
+Compress-Archive -Path $packageRoot, $installerScript, $installerLauncher `
+    -DestinationPath $archivePath `
+    -Force
+
+$installerPayload = Join-Path $repoRoot "Installer/Payload"
+New-Item -ItemType Directory -Force -Path $installerPayload | Out-Null
+$embeddedPackage = Join-Path $installerPayload "UlanziPackage.zip"
+Compress-Archive -Path $packageRoot -DestinationPath $embeddedPackage -Force
+
 Write-Host "Ulanzi plugin package prepared at: $packageRoot"
+Write-Host "Standalone Ulanzi installer package prepared at: $archivePath"
+Write-Host "Ulanzi installer payload prepared at: $embeddedPackage"
+Write-Host "Rebuild the Installer project with the CFIT package feed to export PilotsDeck-Ulanzi-Installer-latest.exe."

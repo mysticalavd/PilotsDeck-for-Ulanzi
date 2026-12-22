@@ -5,21 +5,67 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PilotsDeck Action Settings</title>
   <style>
-    body { font: 13px sans-serif; margin: 12px; color: #e8e8e8; background: #252525; }
-    label { display: block; margin-bottom: 8px; font-weight: 600; }
-    textarea { box-sizing: border-box; width: 100%; min-height: 260px; resize: vertical; font: 12px monospace; }
-    button { margin-top: 8px; }
-    #status { min-height: 1.4em; margin-top: 8px; color: #bbb; }
+    :root {
+      color-scheme: dark;
+      font: 13px "Segoe UI", sans-serif;
+      background: #252525;
+      color: #e8e8e8;
+    }
+
+    body { margin: 14px; }
+    h1 { margin: 0 0 6px; font-size: 16px; }
+    p { color: #bdbdbd; line-height: 1.4; }
+    .section { margin: 18px 0; }
+    .section h2 { margin: 0 0 10px; font-size: 14px; }
+    .field { margin: 12px 0; }
+    .field label { display: block; margin-bottom: 5px; font-weight: 600; }
+    .field small { display: block; margin-top: 4px; color: #aaa; }
+    input, select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 30px;
+      border: 1px solid #555;
+      border-radius: 3px;
+      padding: 5px 7px;
+      background: #171717;
+      color: inherit;
+      font: inherit;
+    }
+    input[type="checkbox"] { width: auto; min-height: auto; }
+    input[type="color"] { width: 48px; min-height: 30px; padding: 2px; }
+    .check { display: flex; align-items: center; gap: 8px; }
+    button {
+      border: 1px solid #666;
+      border-radius: 3px;
+      padding: 7px 12px;
+      background: #3a3a3a;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:hover { background: #4a4a4a; }
+    #save { margin-top: 10px; background: #087c71; border-color: #089488; }
+    #status { min-height: 1.4em; color: #bdbdbd; }
+    details { margin-top: 18px; border-top: 1px solid #444; padding-top: 10px; }
+    summary { cursor: pointer; font-weight: 600; }
+    textarea { min-height: 180px; margin-top: 10px; font: 12px monospace; }
+    #advanced-status { min-height: 1.2em; }
   </style>
 </head>
 <body>
-  <div class="uspi-wrapper">
-    <label for="settings">PilotsDeck settings (JSON)</label>
-    <textarea id="settings" spellcheck="false">{}</textarea>
-    <button id="save" type="button">Save settings</button>
-    <button id="open-designer" type="button" hidden>Open Composite Designer</button>
-    <div id="status" role="status">Connecting to Ulanzi Studio…</div>
-  </div>
+  <h1 id="action-title">PilotsDeck settings</h1>
+  <p id="intro">Configure this action using the fields below. Command addresses use PilotsDeck's existing address syntax.</p>
+  <div id="form"></div>
+  <button id="save" type="button">Save settings</button>
+  <button id="open-designer" type="button" hidden>Open Composite Designer</button>
+  <div id="status" role="status">Connecting to Ulanzi Studio…</div>
+
+  <details id="advanced-settings">
+    <summary>Advanced settings (JSON)</summary>
+    <textarea id="settings" spellcheck="false" aria-label="Advanced settings JSON"></textarea>
+    <button id="apply-json" type="button">Apply JSON to form</button>
+    <div id="advanced-status" role="status"></div>
+  </details>
+
   <script src="inspector.js"></script>
 </body>
 </html>

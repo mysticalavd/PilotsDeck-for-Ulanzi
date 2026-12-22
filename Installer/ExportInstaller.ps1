@@ -6,6 +6,8 @@ if ($args[0] -eq "*Undefined*") {
 	exit 0
 }
 
+$ErrorActionPreference = "Stop"
+
 #Script Parameters
 $pathBase = $args[0]						#0 Solution Directory
 $binOutDir = $args[1]						#1 Absolute Path to Output Directory
@@ -18,5 +20,20 @@ if ([bool]$args[4]) {
 }
 
 Write-Host "Exporting $appName Installer ..."
-Copy-Item $binOutPath (Join-Path $pathBase "$appName-Installer-$suffix.exe") -Force | Out-Null
+$standardInstaller = Join-Path $pathBase "$appName-Installer-$suffix.exe"
+Copy-Item $binOutPath $standardInstaller -Force | Out-Null
+
+$ulanziPayload = Join-Path $pathBase "Installer\Payload\UlanziPackage.zip"
+if (Test-Path $ulanziPayload) {
+    $ulanziInstaller = Join-Path $pathBase "$appName-Ulanzi-Installer-$suffix.exe"
+    Copy-Item $binOutPath $ulanziInstaller -Force | Out-Null
+
+    $configSource = Join-Path $binOutDir ($binOutFile + ".config")
+    if (Test-Path $configSource) {
+        Copy-Item $configSource ($standardInstaller + ".config") -Force
+        Copy-Item $configSource ($ulanziInstaller + ".config") -Force
+    }
+
+    Write-Host "Exported Ulanzi-only installer: $ulanziInstaller"
+}
 
