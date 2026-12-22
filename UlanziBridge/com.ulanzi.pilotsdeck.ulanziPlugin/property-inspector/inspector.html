@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PilotsDeck Action Settings</title>
+  <style>
+    body { font: 13px sans-serif; margin: 12px; color: #e8e8e8; background: #252525; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 260px; resize: vertical; font: 12px monospace; }
+    button { margin-top: 8px; }
+    #status { min-height: 1.4em; margin-top: 8px; color: #bbb; }
+  </style>
+</head>
+<body>
+  <div class="uspi-wrapper">
+    <label for="settings">PilotsDeck settings (JSON)</label>
+    <textarea id="settings" spellcheck="false">{}</textarea>
+    <button id="save" type="button">Save settings</button>
+    <button id="open-designer" type="button" hidden>Open Composite Designer</button>
+    <div id="status" role="status">Connecting to Ulanzi Studio…</div>
+  </div>
+  <script src="inspector.js"></script>
+</body>
+</html>

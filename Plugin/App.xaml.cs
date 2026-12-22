@@ -35,7 +35,8 @@ namespace PilotsDeck
 {
     public partial class App : Application
     {
-        public static readonly string PLUGIN_PATH = $@"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\Elgato\StreamDeck\Plugins\{AppConfiguration.PluginUUID}.sdPlugin";
+        public static readonly string PLUGIN_PATH = Environment.GetEnvironmentVariable("PILOTSDECK_PLUGIN_PATH")
+            ?? $@"{Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)}\Elgato\StreamDeck\Plugins\{AppConfiguration.PluginUUID}.sdPlugin";
 
         public static Dictionary<string, string> CommandLineArgs { get; private set; } = [];
         public static AppConfiguration Configuration { get; private set; } = null;

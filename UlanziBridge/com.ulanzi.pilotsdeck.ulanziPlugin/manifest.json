@@ -1,0 +1,242 @@
+{
+  "Author": "mysticalavd (unofficial Beta fork; original PilotsDeck by Fragtality)",
+  "Name": "PilotsDeck",
+  "Description": "Unofficial Beta fork of Fragtality/PilotsDeck adding a Windows-only Ulanzi Studio bridge targeted at the D200X. https://github.com/Fragtality/PilotsDeck",
+  "Icon": "resources/PluginIcon.png",
+  "Version": "0.1.0-beta",
+  "URL": "https://github.com/mysticalavd/PilotsDeck-for-Ulanzi",
+  "Category": "Flight Simulation",
+  "CategoryIcon": "resources/category.png",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "UUID": "com.ulanzi.ulanzistudio.pilotsdeck",
+  "Actions": [
+    {
+      "Name": "Old Display Value (Deprecated)",
+      "Icon": "resources/ActionDisplay.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.display"
+    },
+    {
+      "Name": "Display Value",
+      "Icon": "resources/ActionDisplay.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.displaySwitch"
+    },
+    {
+      "Name": "Simple Button",
+      "Icon": "resources/ActionSwitch.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "SupportedInMultiActions": true,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.switch"
+    },
+    {
+      "Name": "Dynamic Button",
+      "Icon": "resources/ActionSwitchDisplay.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.switchDisplay"
+    },
+    {
+      "Name": "Korry Button",
+      "Icon": "resources/ActionSwitchKorry.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.switchKorry"
+    },
+    {
+      "Name": "COM Radio",
+      "Icon": "resources/ActionRadio.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.displayRadio"
+    },
+    {
+      "Name": "Display Gauge",
+      "Icon": "resources/ActionGaugeBar.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.displayGauge"
+    },
+    {
+      "Name": "Display Gauge (Dual)",
+      "Icon": "resources/ActionGaugeBarDual.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.displayGaugeDual"
+    },
+    {
+      "Name": "Composite Action",
+      "Icon": "resources/ActionMeta.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "Encoder": {
+        "layout": "$UA1"
+      },
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.meta"
+    },
+    {
+      "Name": "Profile Switcher",
+      "Icon": "resources/ActionProfileSwitcher.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "States": [
+        {
+          "Name": "Default",
+          "Image": "resources/Wait.png"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": [
+        "D200X"
+      ],
+      "SupportedInMultiActions": false,
+      "UUID": "com.ulanzi.ulanzistudio.pilotsdeck.profileSwitcher"
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinVersion": "3.0.11"
+  }
+}

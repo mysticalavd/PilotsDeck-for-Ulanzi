@@ -62,7 +62,8 @@ namespace PilotsDeck.Plugin
         public static readonly string STREAMDECK_PATH = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + @"\Elgato\StreamDeck";
         public static readonly string PLUGIN_MAPPING_FILE = "ProfileMappings.json";
         public static readonly string PLUGIN_UUID = AppConfiguration.PluginUUID;
-        public static readonly string PLUGIN_PATH = $@"{STREAMDECK_PATH}\Plugins\{PLUGIN_UUID}.sdPlugin";
+        public static readonly string PLUGIN_PATH = Environment.GetEnvironmentVariable("PILOTSDECK_PLUGIN_PATH")
+            ?? $@"{STREAMDECK_PATH}\Plugins\{PLUGIN_UUID}.sdPlugin";
         public static readonly string PLUGIN_PROFILE_FOLDER = "Profiles";
         public static readonly string PLUGIN_PROFILE_PATH = $@"{PLUGIN_PATH}\{PLUGIN_PROFILE_FOLDER}";
 

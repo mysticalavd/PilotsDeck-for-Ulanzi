@@ -1,0 +1,21 @@
+{
+  "name": "pilotsdeck-ulanzi-beta-bridge",
+  "version": "0.1.0-beta",
+  "private": true,
+  "type": "module",
+  "description": "Unofficial Beta Ulanzi Studio bridge fork of Fragtality/PilotsDeck.",
+  "author": "mysticalavd (original PilotsDeck by Fragtality)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mysticalavd/PilotsDeck-for-Ulanzi.git"
+  },
+  "homepage": "https://github.com/mysticalavd/PilotsDeck-for-Ulanzi",
+  "scripts": {
+    "start": "node plugin/app.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}

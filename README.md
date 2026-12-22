@@ -1,3 +1,5 @@
+> **Unofficial Beta fork:** This repository is an unofficial fork of [Fragtality/PilotsDeck](https://github.com/Fragtality/PilotsDeck), adding an experimental Windows-only Ulanzi Studio bridge. It targets the Ulanzi D200X, but has not yet been verified on physical hardware. Original PilotsDeck credit remains with Fragtality, and the MIT License is retained; see [LICENSE](LICENSE). For bridge build and install instructions, see [Ulanzi Studio Bridge (Experimental)](#ulanzi-studio-bridge-experimental).
+
 # PilotsDeck
 Directly check & control your FlightSim from the StreamDeck!
 <br/><br/>
@@ -17,7 +19,7 @@ If you don't: be eager to read & learn! 😅 I'll try to give some Background in
 **Note**: PilotsDeck is 100% free and Open-Source. The Software and the Developer do **not have any Affiliation to Flight Panels**. You basically spend Money instead of Time to let a Power-User create the Profile(s) for you. That is totally fine - *IF* you knew you had the Option. Choose the Approach that suits you best! 😃<br/><br/>
 
 **StreamDeck Clones**
-This Plugin only supports Elegato's StreamDeck and there are no Plans to change this!<br/>
+The original PilotsDeck plugin supports Elgato's Stream Deck. This fork also includes the separate, experimental Ulanzi Studio bridge documented below.<br/>
 For MiraBox/HotSpot Devices you can use JKWTCN's [PilotsDock-Fork](https://github.com/JKWTCN/PilotsDock/releases) 👍 <br/><br/>
 
 User-Contributed and my Profiles for specific Planes are shared/linked under [Integrations](Integrations/). Since there aren't that many: If your Plane is not among these, they can at least serve as Example on what you could do:<br/>
@@ -26,6 +28,40 @@ User-Contributed and my Profiles for specific Planes are shared/linked under [In
 <img src="img/ExampleFNX04.jpg" width="420"><br/>
 Other Examples can be found under [here](#51---examples).<br/>
 <br/><br/><br/>
+
+## Ulanzi Studio Bridge (Experimental)
+
+This unofficial beta adds a Windows-only Ulanzi Studio plugin while leaving PilotsDeck's simulator integrations, actions, and C# rendering engine unchanged. The bridge has not yet been verified on physical hardware. Its Property Inspector is currently a raw JSON settings editor; the original Stream Deck inspector UI has not been ported.
+
+The bridge connects to Ulanzi Studio at `ws://127.0.0.1:3906`, starts the existing `PilotsDeck.exe`, and translates between Ulanzi WebSocket messages and the Stream Deck protocol expected by PilotsDeck. Ulanzi action IDs are mapped to the existing PilotsDeck actions. The manifest targets the D200X: actions use `Keypad`, and encoder-capable actions also use `Encoder`. Runtime key IDs are passed through rather than inferred from fixed indices; the D200X's reserved page-turn buttons do not receive plugin actions.
+
+### Build and install on Windows
+
+Requirements: Windows, Node.js 20+ and npm, the .NET 10 SDK, and the .NET 10 Windows Desktop Runtime. Ulanzi Studio must also be installed. From the repository root, run:
+
+```powershell
+.\UlanziBridge\build-windows.ps1
+```
+
+The script stages the `com.ulanzi.pilotsdeck.ulanziPlugin` folder under `UlanziBridge`, installs its production Node dependencies, and publishes `PilotsDeck.exe` and its runtime files into the package. Import or install that generated folder through Ulanzi Studio.
+
+To run the bridge tests during development:
+
+```powershell
+cd .\UlanziBridge\com.ulanzi.pilotsdeck.ulanziPlugin
+npm ci
+npm test
+```
+
+The bridge can use a different PilotsDeck executable via `PILOTSDECK_EXE`, or a different Ulanzi Studio WebSocket address and port via `ULANZI_WS_ADDRESS` and `ULANZI_WS_PORT`.
+
+### Current limitations
+
+- The original Stream Deck HTML inspectors and their editor UX have not been ported.
+- Ulanzi `$UA1` is used for encoder layouts; PilotsDeck's Elgato-specific dynamic feedback-layout JSON is not translated.
+- Stream Deck profile switching has no equivalent command in the documented Ulanzi wire API and is reported as unsupported.
+- Stream Deck profile packages and automatic profile mapping still depend on Elgato profile handling and are not ported.
+- Images are sent as base64 `state` messages for active plugin contexts; Ulanzi Studio handles device-specific image sizing.
 
 ## 1.1 - Supported Simulator Versions
 
