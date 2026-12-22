@@ -1,5 +1,10 @@
 # PilotsDeck for Ulanzi Studio
 
+## AI-assisted development
+
+> [!WARNING]
+> AI tools were used as development aids for this fork's Ulanzi bridge, property-inspector interface, installer integration, and supporting documentation. AI is not a runtime dependency, and the plugin does not require an AI service to operate. AI-assisted changes may contain errors; review the source and test builds before use.
+
 An unofficial, experimental Windows fork that brings PilotsDeck's flight-simulation controls to Ulanzi Studio through a separate bridge. The current target is the Ulanzi D200X.
 
 > **For Elgato Stream Deck:** use the upstream [PilotsDeck project](https://github.com/Fragtality/PilotsDeck). This fork's new work is focused on Ulanzi Studio.
@@ -25,12 +30,6 @@ Neither route requires Elgato Stream Deck on the PC where you install the Ulanzi
 - Ulanzi `$UA1` is used for encoder layouts; PilotsDeck's Elgato-specific dynamic feedback-layout JSON is not translated.
 - Stream Deck profile switching and profile-package workflows are not ported to the Ulanzi bridge.
 - Images are sent as base64 `state` messages for active plugin contexts; Ulanzi Studio handles device-specific image sizing.
-
-## AI-assisted development
-
-AI tools were used as development aids for this fork's Ulanzi bridge, property-inspector interface, installer integration, and supporting documentation. AI is not a runtime dependency, and the plugin does not require an AI service to operate. AI-assisted changes may contain errors; review the source and test builds before use.
-
-If you prefer not to use software developed with AI assistance, use the upstream [PilotsDeck project](https://github.com/Fragtality/PilotsDeck) for Elgato Stream Deck. The upstream project and its authors are independent of this fork.
 
 ## Credits and license
 
