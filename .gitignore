@@ -4,8 +4,6 @@ _ulanzi_sdk/
 UlanziBridge/PilotsDeck-Ulanzi-*.zip
 UlanziBridge/com.ulanzi.pilotsdeck.ulanziPlugin/runtime/
 Installer/Payload/UlanziPackage.zip
-PilotsDeck-Ulanzi-Installer-*.exe
-PilotsDeck-Ulanzi-Installer-*.exe.config
 PilotsDeck-Installer-*.exe
 PilotsDeck-Installer-*.exe.config
 Installer/Payload/AppPackage.zip
