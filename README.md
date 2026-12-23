@@ -35,6 +35,8 @@ Neither route requires Elgato Stream Deck on the PC where you install the Ulanzi
 
 This project adapts [Fragtality's PilotsDeck](https://github.com/Fragtality/PilotsDeck), which is distributed under the MIT License; see [LICENSE](LICENSE). This is an unofficial community fork and is not endorsed by the upstream project.
 
+The integrated installer build workflow was informed by [JKWTCN's PilotsDock](https://github.com/JKWTCN/PilotsDock) and [CFIT](https://github.com/JKWTCN/CFIT) projects. The CFIT package-bootstrap script in this repository is an independent adaptation for this fork.
+
 ## PilotsDeck reference documentation
 
 The detailed reference below is retained from the PilotsDeck documentation. It primarily describes the original Elgato Stream Deck interface; some simulator and action details remain useful, but UI and installation instructions may not apply to Ulanzi. For Elgato-specific use, refer to the upstream project linked above.

@@ -14,7 +14,11 @@ if ((Test-Path -Path (Join-Path $basePath "build.lck"))) {
 }
 
 $packageName = $args[2]
-$pathRepo = "..\CFIT\PackageRepo"
+$pathRepo = if ($env:PILOTSDECK_CFIT_ROOT) {
+	Join-Path $env:PILOTSDECK_CFIT_ROOT "PackageRepo"
+} else {
+	"..\CFIT\PackageRepo"
+}
 $nugetCli = Join-Path $basePath "nuget.exe"
 
 $packCfg = "packages.config"
@@ -35,13 +39,22 @@ Function GetInstalledVersion{
 Function UpdatePackage{
 	param ($package)
 	if ((Test-Path -Path $packCfg)) {
-		Invoke-Expression "$nugetCli update $packCfg -Id $package -Source $pathRepo -NonInteractive -Verbosity quiet"
+		& $nugetCli update $packCfg -Id $package -Source $pathRepo -NonInteractive -Verbosity quiet
+		if ($LASTEXITCODE -ne 0) {
+			throw "NuGet failed to update '$package' from '$pathRepo'."
+		}
 	} else {
-		Invoke-Expression "dotnet add package $package" | Out-Null
+		dotnet add package $package | Out-Null
+		if ($LASTEXITCODE -ne 0) {
+			throw "dotnet failed to add package '$package'."
+		}
 	}
 }
 
 cd $basePath
+if (-not (Test-Path -Path $pathRepo)) {
+	throw "The CFIT package repository was not found: $pathRepo"
+}
 cd $pathRepo
 $pathRepo = (pwd).Path
 
@@ -51,8 +64,13 @@ $count = 0
 for ($index = 3; $index -lt $args.length; $index++) {
 	$package = $args[$index]
 	$packageVersion = GetInstalledVersion($package)
-	$latestFile = (ls $pathRepo | Where-Object Name -like "$package*" | Sort-Object LastWriteTime)[-1].Name
-	$latestVersion = (echo $latestFile | Select-String -Pattern '[^0-9]*(\d+\.\d+\.\d+\.\d+)\.nupkg').Matches[0].Groups[1].Value
+	$latestFile = Get-ChildItem -Path $pathRepo -Filter "$package.*.nupkg" -File |
+		Sort-Object LastWriteTime -Descending |
+		Select-Object -First 1
+	$latestVersion = ""
+	if ($latestFile -and $latestFile.Name -match '(\d+\.\d+\.\d+\.\d+)\.nupkg$') {
+		$latestVersion = $Matches[1]
+	}
 	if ($latestVersion -and $packageVersion -and $latestVersion -ne $packageVersion) {
 		Write-Host " => Updating '$package': $packageVersion => $latestVersion"
 		UpdatePackage($package)

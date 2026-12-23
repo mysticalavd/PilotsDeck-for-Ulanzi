@@ -80,4 +80,4 @@ Compress-Archive -Path $packageRoot -DestinationPath $embeddedPackage -Force
 Write-Host "Ulanzi plugin package prepared at: $packageRoot"
 Write-Host "Standalone Ulanzi installer package prepared at: $archivePath"
 Write-Host "Ulanzi installer payload prepared at: $embeddedPackage"
-Write-Host "Rebuild the Installer project with the CFIT package feed to export PilotsDeck-Ulanzi-Installer-latest.exe."
+Write-Host "Run .\UlanziBridge\build-installer.ps1 -UseInstalledPilotsDeck to bootstrap CFIT packages and build the integrated installer."

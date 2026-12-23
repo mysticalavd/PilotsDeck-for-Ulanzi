@@ -28,31 +28,41 @@ Build this on Windows. The installer EXE is currently a locally generated output
 
 ### Requirements
 
-- Windows x64, Node.js 20+ with npm, and PowerShell 7 (`pwsh`).
+- Windows x64, Node.js 20+ with npm, and PowerShell 7.4+ (`pwsh`).
+- The .NET 10 SDK required by the current JKWTCN CFIT checkout.
 - Visual Studio/MSBuild with the .NET Framework 4.8 targeting pack for the Installer project.
-- Access to the private CFIT NuGet package feed used by the original PilotsDeck installer.
+- A checkout of [JKWTCN's CFIT fork](https://github.com/JKWTCN/CFIT), which supplies build hooks needed by the package-bootstrap script.
 - 7-Zip at `C:\Program Files\7-Zip\7z.exe` for the Installer project's existing packaging step.
-- PilotsDeck release files available at `Releases\com.extension.pilotsdeck.sdPlugin`. The Installer project's pre-build step uses these to package the normal PilotsDeck payload as well.
+- PilotsDeck installed on the build PC under `%APPDATA%\Elgato\StreamDeck\Plugins\com.extension.pilotsdeck.sdPlugin`.
+- A repository path without spaces, such as `C:\src\PilotsDeckPort`, because legacy Installer build events pass some paths unquoted.
 
 ### Prepare and build
 
-1. Open PowerShell at the repository root.
-2. Prepare the Ulanzi package and its embedded installer payload:
+1. Open PowerShell 7 at the repository root. If your CFIT checkout is not at `..\CFIT`, clone the fork to a separate directory, for example:
 
    ```powershell
-   .\UlanziBridge\build-windows.ps1 -UseInstalledPilotsDeck
+   git clone https://github.com/JKWTCN/CFIT C:\src\CFIT-JKWTCN
    ```
 
-   This option requires PilotsDeck to already be installed on the **build PC** under `%APPDATA%\Elgato\StreamDeck\Plugins\com.extension.pilotsdeck.sdPlugin`. Stream Deck is only used as a source for the files being packaged; the PC that installs the resulting Ulanzi EXE does not need Stream Deck.
+2. To permit running the script for this PowerShell window without changing the machine's execution policy, run:
 
-   The script creates a standalone ZIP under `UlanziBridge` and `Installer\Payload\UlanziPackage.zip`. To publish PilotsDeck from source instead, run `.\UlanziBridge\build-windows.ps1` without the switch; that route needs the .NET 10 SDK and the build dependencies/CFIT feed required by PilotsDeck.
-3. In Visual Studio, build the `Installer` project in **Release | x64**. Its pre-build step also needs the CFIT feed and PilotsDeck release files listed above.
-4. Confirm the repository root contains `PilotsDeck-Ulanzi-Installer-latest.exe`. The regular `PilotsDeck-Installer-latest.exe` is exported alongside it.
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   ```
+
+3. Run the integrated build script (include `-CfitRoot` if you cloned CFIT to a different path):
+
+   ```powershell
+   .\UlanziBridge\build-installer.ps1 -UseInstalledPilotsDeck -CfitRoot C:\src\CFIT-JKWTCN
+   ```
+
+   The script packs the required CFIT .NET Framework packages into the selected CFIT checkout's `PackageRepo`, restores the Installer's dependencies, prepares the Ulanzi payload, and builds the integrated EXE. CFIT projects are copied to a temporary directory for packing; the source checkout is not edited. Temporary Installer version edits and the staged standard plugin payload are restored after the build; generated ZIP and installer outputs remain available.
+4. Confirm the repository root contains `PilotsDeck-Ulanzi-Installer-latest.exe` and its `.exe.config` sidecar. The regular `PilotsDeck-Installer-latest.exe` is exported alongside it.
 5. Test the Ulanzi-named EXE on the target PC using the install steps above.
 
 The Ulanzi-only mode skips Stream Deck checks and lifecycle tasks, and does not install FSUIPC, MobiFlight, or vJoy. The normal Stream Deck installer behavior is unchanged.
 
-If the private CFIT feed or the Installer project's build prerequisites are unavailable, the integrated EXE cannot be built. Use the standalone ZIP fallback below.
+The integrated build uses the public CFIT source to create the local package feed; no private CFIT feed is required. Use the standalone ZIP fallback below if the Installer prerequisites are unavailable.
 
 ## Standalone ZIP fallback
 
@@ -68,4 +78,4 @@ The standalone script does not install .NET. The target PC must already have the
 - **The installer says the Ulanzi package is missing:** run the bridge packaging command before building the Installer project.
 - **The standalone installer reports a missing runtime:** install the compatible Windows Desktop Runtime for x64, then rerun the `.cmd`.
 - **PilotsDeck actions do not appear:** restart Ulanzi Studio and confirm the plugin folder is under the `%APPDATA%` path above.
-- **The Installer project fails before compiling:** check that PowerShell 7 (`pwsh`), the CFIT feed, 7-Zip, and `Releases\com.extension.pilotsdeck.sdPlugin` are available.
+- **The Installer project fails before compiling:** check that PowerShell 7 (`pwsh`), .NET 10 SDK, the JKWTCN CFIT checkout, 7-Zip, and the installed PilotsDeck plugin on the build PC are available.
